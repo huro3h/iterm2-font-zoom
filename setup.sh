@@ -1,11 +1,4 @@
 #!/bin/bash
-# iterm2-font-zoom のセットアップ。
-# iTerm2 の AutoLaunch フォルダに font_zoom.py へのシンボリックリンクを張る。
-# コピーではなくリンクにするのは、git pull だけで更新を反映できるようにするため。
-#
-# 使い方:
-#   ./setup.sh              リンクを張る(何度実行しても安全)
-#   ./setup.sh --uninstall  自分が張ったリンクだけを消す
 
 set -eu
 
@@ -14,7 +7,6 @@ AUTOLAUNCH="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch"
 LINK="$AUTOLAUNCH/font_zoom.py"
 
 if [ "${1:-}" = "--uninstall" ]; then
-  # 同名の別物を巻き込まないよう、このリポジトリを指すリンクのときだけ消す
   if [ -L "$LINK" ] && [ "$(readlink "$LINK")" = "$SCRIPT" ]; then
     rm "$LINK"
     echo "削除しました: $LINK"
